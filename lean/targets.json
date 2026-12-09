@@ -24,6 +24,30 @@
           "value": "利用符号周期恒等式，前 2n(n+1) 项即可确定整个行列式序列。猜想还限制了这些行列式的取值，此处的 n+2 是超出定理 B 范围的第一个移位。"
         }
       },
+      "review": {
+        "boundary_cases": "Equation (1.1) sets the order-zero determinant equal to one. Fin 0 realizes this by the empty determinant, and the order-zero index still participates in both target assertions.",
+        "correspondence": {
+          "conclusion": "Translation by 2n(n+1) multiplies every determinant by (−1)^n and every determinant lies in the five-element integer set. Two translations give period 4n(n+1) in the odd case.",
+          "correspondence": "Each natural index in Lean has the same nonnegative domain as the indexing in print. Coefficient recursion gives an existing unique normalized integral series, so the universal Lean hypothesis selects just the source series.",
+          "definitions": "The integer formal series is the normalized solution of (2.5) with q-integer (2.1). The determinant over Fin j recovers the shifted coefficients in (1.1) and its empty case.",
+          "hypotheses": "The source uses metallic parameters n ≥ 1 and credits the settled case n=1. The target covers the whole remaining range n ≥ 2, using shift n+2 and orders j ≥ 0.",
+          "reviewer": "site-review-UxSAP-bDFnIXkjd9tM97FTQNCHecBa0gFTYaaVid9Vw",
+          "scope": "The fixed target covers both assertions in Conjecture E(1) for n ≥ 2. Conjecture E(2) asks about higher shifts ℓ ≥ n+3. Theorem B applies to ℓ ≤ n+1 and Theorem F gives eventual periodicity modulo a prime.",
+          "source_statement": "Han and Pedon, arXiv:2502.05993v2, §1, Conjecture E(1), p. 9. Definitions are in (1.1)–(1.2), p. 2, (2.1), p. 10, and (2.5)–(2.6), p. 12."
+        },
+        "dependencies": "Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 supplies formal series and determinants. The fixed TrureTuring declaration supplies both conjectured properties.",
+        "domains": "The metallic parameter, shift, determinant order and both matrix indices are nonnegative integers, with parameter at least two. The formal series and determinant entries have coefficients in ℤ.",
+        "evidence": {
+          "audit_sha256": "d502c58561f24664c852b2afa6e5be22ca2e2131791b903f331680619a221dd1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "66a283be7e16a0ff7f6a06f8f04ef12941cde754b9ee2b514bfbd569f17e03de"
+        },
+        "nonvacuity": "The normalized metallic series exists uniquely because the linear coefficient has constant term one while the quadratic term has a factor q. Each next integral coefficient is determined by the earlier ones.",
+        "preparer": "site-publication-9673f35e31e9fd4bb07e38e621731f4bc51b9cce",
+        "reviewer": "site-review-UxSAP-bDFnIXkjd9tM97FTQNCHecBa0gFTYaaVid9Vw",
+        "source_sha256": "58b1ecf1a380f5e79012e4f3b35097ce29526ef2407e983c33517cb2c0bb9921",
+        "target_digest": "d97207ab2d7f06d339aae699c9f83ba71a8384f9257f0be83fda5a1945bc736c"
+      },
       "source": {
         "authors": [
           "Guo-Niu Han",
@@ -35,7 +59,7 @@
         "revision": "9673f35e31e9fd4bb07e38e621731f4bc51b9cce",
         "sha256": "58b1ecf1a380f5e79012e4f3b35097ce29526ef2407e983c33517cb2c0bb9921"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d97207ab2d7f06d339aae699c9f83ba71a8384f9257f0be83fda5a1945bc736c"
     }
   }
