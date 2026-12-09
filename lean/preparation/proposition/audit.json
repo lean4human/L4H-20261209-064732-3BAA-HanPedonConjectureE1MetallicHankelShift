@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 2, the q-integer is 1 + q. At degree zero and any n ≥ 2, the term qΦ² contributes zero and the linear coefficient contributes exactly f₀, so f₀ = 1.",
+      "clause": "normalized-metallic-series",
+      "conclusion": "Every coefficient of this solution equals the corresponding Taylor coefficient of the metallic q-number used in Conjecture E(1). Hence the target uses the same input sequence as the paper.",
+      "definitions": "PowerSeries.X represents q and Finset.range n selects precisely the n monomials of the q-integer in equation (2.1), p. 10. Products, subtraction and the square give the defining quadratic (2.5), p. 12.",
+      "dependencies": "Mathlib supplies integer formal power series, constantCoeff, and the monomial X. The fixed upstream theorem supplies an existence witness for each n ≥ 2, and a local Lean check verifies existence and uniqueness.",
+      "hypotheses": "The series is over the integers and its constant coefficient equals one. The expansion (2.6), p. 12, exhibits these properties, and the constant coefficient in (2.5) forces the same normalization for n ≥ 2.",
+      "nonvacuity": "The equation recursively fixes every integral coefficient: at degree m ≥ 1 the new coefficient f_m occurs with multiplier one, and all other terms depend on lower coefficients. Thus the recursion gives an integral solution for each n.",
+      "quantifiers": "For each integer n ≥ 2, the source takes the unique metallic power series. The Lean target ranges over every integral series satisfying this normalization and equation, which is equivalent because the solution exists and is unique.",
+      "scope_and_credit": "Han and Pedon characterize Φ_n by (2.5) and display its integral expansion in (2.6). They refer to [LMG21] or Proposition 2.5 of [OP25] for the quadratic derivation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j = 0, Fin 0 is empty and Matrix.det_isEmpty gives 1, as required in the sentence below (1.1). At j = 1, the determinant is the single entry f_ℓ.",
+      "clause": "shifted-hankel-and-empty-order",
+      "conclusion": "The resulting determinant is Δ_j^(ℓ) for every j. With ℓ instantiated at n+2 in the target, it is the sequence appearing in Conjecture E(1).",
+      "definitions": "Matrix.of forms the j by j matrix on Fin j. In its (a,b) entry, PowerSeries.coeff at the natural index ℓ+a+b gives exactly f_{ℓ+a+b}, as in equation (1.1), p. 2.",
+      "dependencies": "Mathlib supplies Fin, Matrix.of, Matrix.det and the empty determinant theorem. The latter is separately compiled with the frozen definition.",
+      "hypotheses": "The sequence consists of integer coefficients of Φ. All shifts and indices used to select a coefficient are nonnegative, and det is evaluated over ℤ.",
+      "nonvacuity": "For n = 2, Example 2.1 gives f₄ = 1 and f₅ = 0 and f₆ = −2. At shift four the order-two determinant is 1·(−2) − 0² = −2.",
+      "quantifiers": "The determinant definition takes every nonnegative shift ℓ and order j, with both row and column indices running from zero through j minus one, as in equation (1.1).",
+      "scope_and_credit": "Equation (1.1) on p. 2 fixes the definition and empty determinant convention, and equation (1.2) describes the same determinant using the coefficient-shifted series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j=0, the signed identity asserts that the determinant at order 2n(n+1) is (−1)^n because the order-zero determinant is one.",
+      "clause": "signed-period-all-orders",
+      "conclusion": "For even n the multiplier is +1, and for odd n it is −1. Applying the identity twice for odd n yields period 4n(n+1) because the two factors multiply to one.",
+      "definitions": "Both determinants use the identical shift ℓ = n+2. The difference in matrix orders is 2n(n+1), and the sign is the integer power (−1)^n.",
+      "dependencies": "This clause uses the integer determinant and ordinary integer exponentiation. The second component of the fixed TrureTuring theorem gives this identity for every order.",
+      "hypotheses": "Conjecture E(1) on p. 9 singles out the shift n+2. The sentence before it explicitly credits the known n=1 case to [OP25], Theorem 1.6. The unresolved range of that version starts at n=2.",
+      "nonvacuity": "Each n ≥ 2 has a normalized metallic series by coefficient recursion. At n=2 the translation length is 12 and the sign is +1. At n=3 they are 24 and −1.",
+      "quantifiers": "For every n ≥ 2, for its normalized series and every natural j, the identity relates order j plus 2n(n+1) to order j. The paper defines the entire determinant sequence from j = 0.",
+      "scope_and_credit": "This is the periodicity assertion of Han and Pedon, E(1), p. 9, over its originally unproved range. The paper states a period or antiperiod of the given size. Minimal periods are outside the stated conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The determinant at j=0 is one and belongs to the set. The n=2 example at order two already attains −2 by the expansion in Example 2.1.",
+      "clause": "five-permitted-integer-values",
+      "conclusion": "Every determinant at this shift takes one of the five stated values. The source says the sequence consists only of these values, so the Lean membership is the required inclusion.",
+      "definitions": "The right-hand side is a finite set of integers. Membership encodes the paper’s list −2, −1, 0, 1, 2, with the determinant at shift n+2.",
+      "dependencies": "The membership is in a Mathlib Finset ℤ. The same fixed theorem gives the bound together with the signed period for each order.",
+      "hypotheses": "The same n ≥ 2 and shift n+2 apply. Conjecture E(1) gives the separately proved range n=1 its narrower set of −1, 0 and 1.",
+      "nonvacuity": "The n=2 metallic series supplies the values one at order zero and minus two at order two. The universal bound covers these and every other order.",
+      "quantifiers": "The same binder over every n ≥ 2, normalized series Φ, and j ≥ 0 applies to the value restriction as to the signed period.",
+      "scope_and_credit": "Han and Pedon supply the five-value restriction in E(1), p. 9. The fixed TrureTuring declaration proves the full restriction in the n ≥ 2 range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "66a283be7e16a0ff7f6a06f8f04ef12941cde754b9ee2b514bfbd569f17e03de",
+  "repository": "lean4human/L4H-20261209-064732-3BAA-HanPedonConjectureE1MetallicHankelShift",
+  "reviewer_operation": "site-review-UxSAP-bDFnIXkjd9tM97FTQNCHecBa0gFTYaaVid9Vw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture E(1) on p. 9 of arXiv:2502.05993v2 requires both the even/odd signed period 2n(n+1) and the restriction to −2, −1, 0, 1 and 2 at shift n+2. Equations (1.1)–(1.2) define the full sequence including order zero. Equation (2.1) gives the q-integer polynomial and (2.5) gives the series equation, with normalization and integrality in (2.6). Each coefficient is uniquely determined from lower orders by an integral recursion. The universal Lean implication over normalized solutions thus states the conjecture for that series. The conjunction in Lean includes both conclusions for every n ≥ 2 and j ≥ 0. The paper credits Ovsienko and Pedon with the n=1 case in Theorem 1.6 of [OP25]. The neighboring E(2) concerns unboundedness at shifts ℓ ≥ n+3 and has its own target.",
+  "source_digest": "58b1ecf1a380f5e79012e4f3b35097ce29526ef2407e983c33517cb2c0bb9921",
+  "target_id": "proposition"
+}

@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 2$, let $\\Phi_n(q)=\\sum_{i\\ge 0} f_iq^i$ be the $q$-metallic power series with constant coefficient $1$ satisfying\n$$q\\Phi_n^2+\\bigl((1+q^n)(1-q)-q[n]_q\\bigr)\\Phi_n=1,\\qquad [n]_q=\\sum_{i=0}^{n-1}q^i.$$",
+      "id": "normalized-metallic-series",
+      "lean_fragment": "def hanPedonIsMetallic (n : ℕ) (Φ : PowerSeries ℤ) : Prop :=\n  PowerSeries.constantCoeff Φ = 1 ∧\n    PowerSeries.X * Φ ^ 2 +\n      ((1 + PowerSeries.X ^ n) * (1 - PowerSeries.X) -\n        PowerSeries.X * ∑ i ∈ Finset.range n, PowerSeries.X ^ i) * Φ = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For nonnegative integers $\\ell$ and $j$, define the shifted Hankel determinant by\n$$\\Delta_j^{(\\ell)}=\\det(f_{\\ell+a+b})_{0\\le a,b<j},\\qquad \\Delta_0^{(\\ell)}=1.$$",
+      "id": "shifted-hankel-and-empty-order",
+      "lean_fragment": "noncomputable def hanPedonShiftedHankel (Φ : PowerSeries ℤ) (ℓ j : ℕ) : ℤ :=\n  (Matrix.of fun a b : Fin j => PowerSeries.coeff (ℓ + a + b) Φ).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every $n\\ge 2$ and every $j\\ge 0$,\n$$\\Delta_{j+2n(n+1)}^{(n+2)}=(-1)^n\\Delta_j^{(n+2)},\\qquad \\Delta_j^{(n+2)}\\in\\{-2,-1,0,1,2\\}.$$\nThus the sequence is $2n(n+1)$-periodic for even $n$ and $2n(n+1)$-antiperiodic for odd $n$, in which case it is $4n(n+1)$-periodic.",
+      "id": "signed-period-all-orders",
+      "lean_fragment": "  ∀ n : ℕ, 2 ≤ n → ∀ Φ : PowerSeries ℤ, hanPedonIsMetallic n Φ → ∀ j : ℕ,\n    hanPedonShiftedHankel Φ (n + 2) (j + 2 * n * (n + 1)) =\n      (-1) ^ n * hanPedonShiftedHankel Φ (n + 2) j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\Delta_{j+2n(n+1)}^{(n+2)}=(-1)^n\\Delta_j^{(n+2)},\\qquad \\Delta_j^{(n+2)}\\in\\{-2,-1,0,1,2\\}.$$",
+      "id": "five-permitted-integer-values",
+      "lean_fragment": "    hanPedonShiftedHankel Φ (n + 2) j ∈ ({-2, -1, 0, 1, 2} : Finset ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9673f35e31e9fd4bb07e38e621731f4bc51b9cce",
+  "reading": {
+    "en": {
+      "contribution": "The two assertions give a signed period and a five-value restriction across the entire sequence at shift n+2. Its first 2n(n+1) entries determine the rest.",
+      "credit": "Guo-Niu Han and Emmanuel Pedon pose E(1) on p. 9 of arXiv:2502.05993v2. They cite Ovsienko and Pedon, Theorem 1.6, for n=1. TrureTuring proves both assertions for n ≥ 2 at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+      "motivation": "Theorem B controls Hankel determinant sequences for shifts zero through n+1. Han and Pedon ask what happens at the next shift n+2.",
+      "statement": "For each integer $n\\ge 2$, let $\\Phi_n(q)=\\sum_{i\\ge 0} f_iq^i$ be the $q$-metallic power series with constant coefficient $1$ satisfying\n$$q\\Phi_n^2+\\bigl((1+q^n)(1-q)-q[n]_q\\bigr)\\Phi_n=1,\\qquad [n]_q=\\sum_{i=0}^{n-1}q^i.$$\nFor nonnegative integers $\\ell$ and $j$, define the shifted Hankel determinant by\n$$\\Delta_j^{(\\ell)}=\\det(f_{\\ell+a+b})_{0\\le a,b<j},\\qquad \\Delta_0^{(\\ell)}=1.$$\nProve that for every $n\\ge 2$ and every $j\\ge 0$,\n$$\\Delta_{j+2n(n+1)}^{(n+2)}=(-1)^n\\Delta_j^{(n+2)},\\qquad \\Delta_j^{(n+2)}\\in\\{-2,-1,0,1,2\\}.$$\nThus the sequence is $2n(n+1)$-periodic for even $n$ and $2n(n+1)$-antiperiodic for odd $n$, in which case it is $4n(n+1)$-periodic.",
+      "title": "Han–Pedon Conjecture E(1) on Hankel determinants of q-metallic numbers at shift n+2"
+    },
+    "zh": {
+      "contribution": "猜想给出移位 n+2 的全序列的符号周期和五个允许值。前 2n(n+1) 项决定后续全部行列式。",
+      "credit": "Guo-Niu Han 与 Emmanuel Pedon 在 arXiv:2502.05993v2 第 9 页提出 E(1)，并援引 Ovsienko 与 Pedon 的定理 1.6 说明 n=1 情形。TrureTuring 在固定提交 837f9c718ae0607cf45876459311ba4677717d22 证明了 n≥2 时的两项断言。",
+      "motivation": "定理 B 处理从零到 n+1 的移位。Han 与 Pedon 随后考察移位 n+2 时的 Hankel 行列式序列。",
+      "statement": "对每个整数 $n\\ge 2$，设 $\\Phi_n(q)=\\sum_{i\\ge 0} f_iq^i$ 为常数项等于 $1$ 且满足下式的 $q$-金属数幂级数。\n$$q\\Phi_n^2+\\bigl((1+q^n)(1-q)-q[n]_q\\bigr)\\Phi_n=1,\\qquad [n]_q=\\sum_{i=0}^{n-1}q^i.$$\n对非负整数 $\\ell$ 和 $j$，定义移位 Hankel 行列式如下。\n$$\\Delta_j^{(\\ell)}=\\det(f_{\\ell+a+b})_{0\\le a,b<j},\\qquad \\Delta_0^{(\\ell)}=1.$$\n证明下式对所有 $n\\ge 2$ 和 $j\\ge 0$ 成立。\n$$\\Delta_{j+2n(n+1)}^{(n+2)}=(-1)^n\\Delta_j^{(n+2)},\\qquad \\Delta_j^{(n+2)}\\in\\{-2,-1,0,1,2\\}.$$\n因此，$n$ 为偶数时，移位行列式序列以 $2n(n+1)$ 为周期。$n$ 为奇数时，序列平移 $2n(n+1)$ 项后逐项变号，因此以 $4n(n+1)$ 为周期。",
+      "title": "Han–Pedon 猜想 E(1) 关于 q-金属数移位 n+2 的 Hankel 行列式"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-064732-3BAA-HanPedonConjectureE1MetallicHankelShift",
+  "review_scope": {
+    "boundary_cases": "Equation (1.1) sets the order-zero determinant equal to one. Fin 0 realizes this by the empty determinant, and the order-zero index still participates in both target assertions.",
+    "correspondence": {
+      "conclusion": "Translation by 2n(n+1) multiplies every determinant by (−1)^n and every determinant lies in the five-element integer set. Two translations give period 4n(n+1) in the odd case.",
+      "correspondence": "Each natural index in Lean has the same nonnegative domain as the indexing in print. Coefficient recursion gives an existing unique normalized integral series, so the universal Lean hypothesis selects just the source series.",
+      "definitions": "The integer formal series is the normalized solution of (2.5) with q-integer (2.1). The determinant over Fin j recovers the shifted coefficients in (1.1) and its empty case.",
+      "hypotheses": "The source uses metallic parameters n ≥ 1 and credits the settled case n=1. The target covers the whole remaining range n ≥ 2, using shift n+2 and orders j ≥ 0.",
+      "reviewer": "site-review-UxSAP-bDFnIXkjd9tM97FTQNCHecBa0gFTYaaVid9Vw",
+      "scope": "The fixed target covers both assertions in Conjecture E(1) for n ≥ 2. Conjecture E(2) asks about higher shifts ℓ ≥ n+3. Theorem B applies to ℓ ≤ n+1 and Theorem F gives eventual periodicity modulo a prime.",
+      "source_statement": "Han and Pedon, arXiv:2502.05993v2, §1, Conjecture E(1), p. 9. Definitions are in (1.1)–(1.2), p. 2, (2.1), p. 10, and (2.5)–(2.6), p. 12."
+    },
+    "dependencies": "Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 supplies formal series and determinants. The fixed TrureTuring declaration supplies both conjectured properties.",
+    "domains": "The metallic parameter, shift, determinant order and both matrix indices are nonnegative integers, with parameter at least two. The formal series and determinant entries have coefficients in ℤ.",
+    "nonvacuity": "The normalized metallic series exists uniquely because the linear coefficient has constant term one while the quadratic term has a factor q. Each next integral coefficient is determined by the earlier ones.",
+    "preparer": "site-publication-9673f35e31e9fd4bb07e38e621731f4bc51b9cce",
+    "reviewer": "site-review-UxSAP-bDFnIXkjd9tM97FTQNCHecBa0gFTYaaVid9Vw",
+    "source_sha256": "58b1ecf1a380f5e79012e4f3b35097ce29526ef2407e983c33517cb2c0bb9921",
+    "target_digest": "d97207ab2d7f06d339aae699c9f83ba71a8384f9257f0be83fda5a1945bc736c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Guo-Niu Han",
+      "Emmanuel Pedon"
+    ],
+    "locator": "Section 1, Conjecture E(1), p. 9, the case n ≥ 2. The Hankel determinant convention is in (1.1) on p. 2 and the defining quadratic is in (2.5) on p. 12.",
+    "path": "README.md",
+    "prior_credit": "Han and Pedon pose the conjecture on p. 9. They credit Theorem 1.6 of Ovsienko and Pedon for the case n = 1, where the allowed values are −1, 0, and 1. TrureTuring proves both assertions for every n ≥ 2 in D5.S3.Combinatorics.MetallicHankel.MetallicHankel.result at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+    "revision": "9673f35e31e9fd4bb07e38e621731f4bc51b9cce",
+    "sha256": "58b1ecf1a380f5e79012e4f3b35097ce29526ef2407e983c33517cb2c0bb9921"
+  },
+  "source_digest": "58b1ecf1a380f5e79012e4f3b35097ce29526ef2407e983c33517cb2c0bb9921",
+  "sources": {
+    "README.md": {
+      "sha256": "58b1ecf1a380f5e79012e4f3b35097ce29526ef2407e983c33517cb2c0bb9921"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.Determinant.Basic\nimport Mathlib.RingTheory.PowerSeries.Basic\n\ndef hanPedonIsMetallic (n : ℕ) (Φ : PowerSeries ℤ) : Prop :=\n  PowerSeries.constantCoeff Φ = 1 ∧\n    PowerSeries.X * Φ ^ 2 +\n      ((1 + PowerSeries.X ^ n) * (1 - PowerSeries.X) -\n        PowerSeries.X * ∑ i ∈ Finset.range n, PowerSeries.X ^ i) * Φ = 1\n\nnoncomputable def hanPedonShiftedHankel (Φ : PowerSeries ℤ) (ℓ j : ℕ) : ℤ :=\n  (Matrix.of fun a b : Fin j => PowerSeries.coeff (ℓ + a + b) Φ).det\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n → ∀ Φ : PowerSeries ℤ, hanPedonIsMetallic n Φ → ∀ j : ℕ,\n    hanPedonShiftedHankel Φ (n + 2) (j + 2 * n * (n + 1)) =\n      (-1) ^ n * hanPedonShiftedHankel Φ (n + 2) j ∧\n    hanPedonShiftedHankel Φ (n + 2) j ∈ ({-2, -1, 0, 1, 2} : Finset ℤ)\n",
+    "state": "preparing",
+    "target_digest": "d97207ab2d7f06d339aae699c9f83ba71a8384f9257f0be83fda5a1945bc736c"
+  },
+  "target_id": "proposition"
+}
